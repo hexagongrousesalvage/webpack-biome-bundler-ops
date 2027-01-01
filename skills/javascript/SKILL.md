@@ -4,7 +4,7 @@ description: "Production modern JavaScript (ES2025 ESM) patterns covering bounde
 license: MIT
 metadata:
   category: "Core Web Languages"
-  version: "1.3.8"
+  version: "2.4.0"
 ---
 
 # JavaScript
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Streaming paginated or batched data lazily using native `async function*` generators and `for await...of`
 - Preventing shared-reference mutation bugs across caches and worker boundaries with `structuredClone`
 - Preserving root failure context across async boundaries via `new Error(msg, { cause })` and clean timer teardown
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-javascript.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/javascript/scripts/check-javascript.mjs --json || node .claude/skills/javascript/scripts/check-javascript.mjs --json || node .cursor/skills/javascript/scripts/check-javascript.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/javascript/scripts/check-javascript.mjs`, `.claude/skills/javascript/scripts/check-javascript.mjs`, or `.cursor/skills/javascript/scripts/check-javascript.mjs`.)*
 
 ## Architecture & Implementation Rules
 

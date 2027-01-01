@@ -4,7 +4,7 @@ description: "Production TypeScript architecture enforcing strict compiler safet
 license: MIT
 metadata:
   category: "Core Web Languages"
-  version: "1.3.8"
+  version: "2.4.0"
 ---
 
 # TypeScript
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Preventing ID mix-ups and invalid state transitions via branded primitives and discriminated union state machines
 - Eliminating unsafe `as` casts and `any` leaks with type predicates, `satisfies`, and exhaustive `assertNever` helpers
 - Designing zero-overhead domain contracts shared cleanly between frontend views and API clients
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-typescript.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/typescript/scripts/check-typescript.mjs --json || node .claude/skills/typescript/scripts/check-typescript.mjs --json || node .cursor/skills/typescript/scripts/check-typescript.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/typescript/scripts/check-typescript.mjs`, `.claude/skills/typescript/scripts/check-typescript.mjs`, or `.cursor/skills/typescript/scripts/check-typescript.mjs`.)*
 
 ## Architecture & Implementation Rules
 
