@@ -11,6 +11,16 @@ metadata:
 
 Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webpack.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/webpack/scripts/check-webpack.mjs --json || node "$HOME/.agents/skills/webpack/scripts/check-webpack.mjs" --json || node "%USERPROFILE%/.agents/skills/webpack/scripts/check-webpack.mjs" --json || node .claude/skills/webpack/scripts/check-webpack.mjs --json || node .cursor/skills/webpack/scripts/check-webpack.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/webpack/scripts/check-webpack.mjs`, `.claude/skills/webpack/scripts/check-webpack.mjs`, `.cursor/skills/webpack/scripts/check-webpack.mjs` and global `-g` installs at `~/.agents/skills/webpack/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Accelerating incremental CI and local rebuilds using `cache: { type: 'filesystem' }` with `buildDependencies`
 - Tuning `optimization.splitChunks` cache groups and `performance` bundle budgets to prevent vendor bloat
 - Replacing legacy `file-loader`/`url-loader` chains with Webpack 5 native `asset/resource` and `asset` rules
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-webpack.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/webpack/scripts/check-webpack.mjs --json || node .claude/skills/webpack/scripts/check-webpack.mjs --json || node .cursor/skills/webpack/scripts/check-webpack.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/webpack/scripts/check-webpack.mjs`, `.claude/skills/webpack/scripts/check-webpack.mjs`, or `.cursor/skills/webpack/scripts/check-webpack.mjs`.)*
 
 ## Architecture & Implementation Rules
 

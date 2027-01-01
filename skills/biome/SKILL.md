@@ -11,6 +11,16 @@ metadata:
 
 Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-biome.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/biome/scripts/check-biome.mjs --json || node "$HOME/.agents/skills/biome/scripts/check-biome.mjs" --json || node "%USERPROFILE%/.agents/skills/biome/scripts/check-biome.mjs" --json || node .claude/skills/biome/scripts/check-biome.mjs --json || node .cursor/skills/biome/scripts/check-biome.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/biome/scripts/check-biome.mjs`, `.claude/skills/biome/scripts/check-biome.mjs`, `.cursor/skills/biome/scripts/check-biome.mjs` and global `-g` installs at `~/.agents/skills/biome/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing strict TypeScript, correctness, security, and a11y lint rules (`noExplicitAny`, `useExhaustiveDependencies`)
 - Integrating VCS `.gitignore` awareness, scoped test-file overrides, and deterministic import organization
 - Running fail-closed `biome ci` checks in pull request workflows with zero formatting drift
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-biome.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/biome/scripts/check-biome.mjs --json || node .claude/skills/biome/scripts/check-biome.mjs --json || node .cursor/skills/biome/scripts/check-biome.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/biome/scripts/check-biome.mjs`, `.claude/skills/biome/scripts/check-biome.mjs`, or `.cursor/skills/biome/scripts/check-biome.mjs`.)*
 
 ## Architecture & Implementation Rules
 
