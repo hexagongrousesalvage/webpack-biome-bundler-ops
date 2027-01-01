@@ -16,10 +16,10 @@ Production Webpack 5 bundling architecture featuring deterministic module IDs, s
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webpack.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/webpack/scripts/check-webpack.mjs --json || node "$HOME/.agents/skills/webpack/scripts/check-webpack.mjs" --json || node "%USERPROFILE%/.agents/skills/webpack/scripts/check-webpack.mjs" --json || node .claude/skills/webpack/scripts/check-webpack.mjs --json || node .cursor/skills/webpack/scripts/check-webpack.mjs --json
+node .agents/skills/webpack/scripts/check-webpack.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/webpack/scripts/check-webpack.mjs`, `.claude/skills/webpack/scripts/check-webpack.mjs`, `.cursor/skills/webpack/scripts/check-webpack.mjs` and global `-g` installs at `~/.agents/skills/webpack/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/webpack/scripts/check-webpack.mjs --json` or `node .cursor/skills/webpack/scripts/check-webpack.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-webpack.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
