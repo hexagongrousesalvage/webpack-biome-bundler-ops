@@ -4,6 +4,7 @@
 // Repository Baseline Suite: hexagongrousesalvage/webpack-biome-bundler-ops (edition 7c926c567a08)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "biome";
 const SKILL_TITLE = "Biome";
