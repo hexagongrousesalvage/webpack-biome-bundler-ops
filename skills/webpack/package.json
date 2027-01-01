@@ -1,12 +1,10 @@
 {
-  "name": "webpack-skill-tools",
-  "version": "1.3.8",
+  "name": "@hexagongrousesalvage/webpack-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-webpack.mjs --json",
-    "check:strict": "node scripts/check-webpack.mjs --strict",
-    "check:schema": "node scripts/check-webpack.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
