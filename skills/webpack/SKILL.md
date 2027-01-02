@@ -1,6 +1,6 @@
 ---
 name: webpack
-description: "Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules (run `node .agents/skills/webpack/scripts/check-webpack.mjs --json` first to inspect workspace baseline)"
+description: "Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules."
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
@@ -11,15 +11,19 @@ metadata:
 
 Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webpack.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add hexagongrousesalvage/webpack-biome-bundler-ops@webpack -y && node .agents/skills/webpack/scripts/check-webpack.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/webpack/scripts/check-webpack.mjs`, `.cursor/skills/webpack/scripts/check-webpack.mjs`, or `.claude/skills/webpack/scripts/check-webpack.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/webpack/scripts/check-webpack.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/webpack/scripts/check-webpack.mjs --json` or `node .cursor/skills/webpack/scripts/check-webpack.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-webpack.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

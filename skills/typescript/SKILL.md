@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: "Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), branded domain IDs, discriminated `Result` types, and exhaustive switches (run `node .agents/skills/typescript/scripts/check-typescript.mjs --json` first to inspect workspace baseline)"
+description: "Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), branded domain IDs, discriminated `Result` types, and exhaustive switches."
 license: MIT
 metadata:
   category: "Core Web Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), branded domain IDs, discriminated `Result` types, and exhaustive switches.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-typescript.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add hexagongrousesalvage/webpack-biome-bundler-ops@typescript -y && node .agents/skills/typescript/scripts/check-typescript.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/typescript/scripts/check-typescript.mjs`, `.cursor/skills/typescript/scripts/check-typescript.mjs`, or `.claude/skills/typescript/scripts/check-typescript.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/typescript/scripts/check-typescript.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/typescript/scripts/check-typescript.mjs --json` or `node .cursor/skills/typescript/scripts/check-typescript.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-typescript.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

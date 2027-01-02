@@ -1,6 +1,6 @@
 ---
 name: biome
-description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates (run `node .agents/skills/biome/scripts/check-biome.mjs --json` first to inspect workspace baseline)"
+description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates."
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
@@ -11,15 +11,19 @@ metadata:
 
 Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-biome.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add hexagongrousesalvage/webpack-biome-bundler-ops@biome -y && node .agents/skills/biome/scripts/check-biome.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/biome/scripts/check-biome.mjs`, `.cursor/skills/biome/scripts/check-biome.mjs`, or `.claude/skills/biome/scripts/check-biome.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/biome/scripts/check-biome.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/biome/scripts/check-biome.mjs --json` or `node .cursor/skills/biome/scripts/check-biome.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-biome.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

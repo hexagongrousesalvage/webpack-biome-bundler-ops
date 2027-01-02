@@ -1,6 +1,6 @@
 ---
 name: javascript
-description: "Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeouts, immutable `structuredClone` boundaries, and causal error chaining (run `node .agents/skills/javascript/scripts/check-javascript.mjs --json` first to inspect workspace baseline)"
+description: "Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeouts, immutable `structuredClone` boundaries, and causal error chaining."
 license: MIT
 metadata:
   category: "Core Web Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeouts, immutable `structuredClone` boundaries, and causal error chaining.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-javascript.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add hexagongrousesalvage/webpack-biome-bundler-ops@javascript -y && node .agents/skills/javascript/scripts/check-javascript.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/javascript/scripts/check-javascript.mjs`, `.cursor/skills/javascript/scripts/check-javascript.mjs`, or `.claude/skills/javascript/scripts/check-javascript.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/javascript/scripts/check-javascript.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/javascript/scripts/check-javascript.mjs --json` or `node .cursor/skills/javascript/scripts/check-javascript.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-javascript.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
