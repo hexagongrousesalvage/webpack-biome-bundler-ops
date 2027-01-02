@@ -1,6 +1,6 @@
 ---
 name: biome
-description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates."
+description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates. Includes bundled read-only workspace baseline inspector (`node .agents/skills/biome/scripts/check-biome.mjs --json`)."
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
@@ -11,7 +11,7 @@ metadata:
 
 Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add hexagongrousesalvage/webpack-biome-bundler-ops@biome -y && node .agents/skills/biome/scripts/check-biome.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/biome/scripts/check-biome.mjs`, `.cursor/skills/biome/scripts/check-biome.mjs`, or `.claude/skills/biome/scripts/check-biome.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/biome/scripts/check-biome.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/biome/scripts/check-biome.mjs --json` (or `node .cursor/skills/biome/scripts/check-biome.mjs --json` / `node .claude/skills/biome/scripts/check-biome.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/biome/scripts/check-biome.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
