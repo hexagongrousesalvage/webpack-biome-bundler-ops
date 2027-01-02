@@ -113,27 +113,27 @@ export async function* fetchJsonBatches(urls, options = {}) {
 
 ## JavaScript Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing JavaScript modules, use the bundled read-only workspace inspector to inspect `package.json`, target `*.mjs, *.js` files, and JavaScript architectural gates (`asyncGeneratorAndRangeValidation`, `composedAbortSignalAnyAndStructuredClone`, `errorCauseChainingAndThrowIfAborted`, `noVarOrCommonJsRequireInEsmHygiene`) before modifying files:
+When implementing, refactoring, or auditing JavaScript modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, target `*.mjs, *.js` files, and JavaScript architectural gates (`asyncGeneratorAndRangeValidation`, `composedAbortSignalAnyAndStructuredClone`, `errorCauseChainingAndThrowIfAborted`, `noVarOrCommonJsRequireInEsmHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/javascript/scripts/check-javascript.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/javascript` or `.claude/skills/javascript`, run the corresponding `scripts/check-javascript.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/javascript`, `.claude/skills/javascript`, `.windsurf/skills/javascript`, or `skills/javascript`, replace `.agents/skills/javascript` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`esmPackageModuleReady`, `targetFilesFound`, `asyncGeneratorAndRangeValidation`, `composedAbortSignalAnyAndStructuredClone`, `errorCauseChainingAndThrowIfAborted`, `noVarOrCommonJsRequireInEsmHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`esmPackageModuleReady`, `targetFilesFound`, `asyncGeneratorAndRangeValidation`, `composedAbortSignalAnyAndStructuredClone`, `errorCauseChainingAndThrowIfAborted`, `noVarOrCommonJsRequireInEsmHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `esmPackageModuleReady`, `targetFilesFound`, `asyncGeneratorAndRangeValidation`, `composedAbortSignalAnyAndStructuredClone`, `errorCauseChainingAndThrowIfAborted`, or `noVarOrCommonJsRequireInEsmHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved JavaScript manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect module format (`type: module`), async concurrency caps, cancellation propagation, and input validation boundaries before refactoring JS code. Run `node .agents/skills/javascript/scripts/check-javascript.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/javascript/scripts/check-javascript.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect module format (`type: module`), async concurrency caps, cancellation propagation, and input validation boundaries before refactoring JS code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/javascript/scripts/check-javascript.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/javascript/scripts/check-javascript.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

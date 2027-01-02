@@ -115,27 +115,27 @@ Apply this skill when working on tasks involving:
 
 ## Biome Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Biome modules, use the bundled read-only workspace inspector to inspect `biome.json`, `biome.jsonc`, `package.json`, target `*.json, *.jsonc` files, and Biome architectural gates (`schemaAndVcsUseIgnoreFile`, `strictCorrectnessSecurityAndA11yRules`, `scopedTestOverridesAndFormatter`, `noDisabledRecommendedRulesInBiomeHygiene`) before modifying files:
+When implementing, refactoring, or auditing Biome modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `biome.json`, `biome.jsonc`, `package.json`, target `*.json, *.jsonc` files, and Biome architectural gates (`schemaAndVcsUseIgnoreFile`, `strictCorrectnessSecurityAndA11yRules`, `scopedTestOverridesAndFormatter`, `noDisabledRecommendedRulesInBiomeHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/biome/scripts/check-biome.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/biome` or `.claude/skills/biome`, run the corresponding `scripts/check-biome.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/biome`, `.claude/skills/biome`, `.windsurf/skills/biome`, or `skills/biome`, replace `.agents/skills/biome` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`biomeJsonConfigReady`, `targetFilesFound`, `schemaAndVcsUseIgnoreFile`, `strictCorrectnessSecurityAndA11yRules`, `scopedTestOverridesAndFormatter`, `noDisabledRecommendedRulesInBiomeHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`biomeJsonConfigReady`, `targetFilesFound`, `schemaAndVcsUseIgnoreFile`, `strictCorrectnessSecurityAndA11yRules`, `scopedTestOverridesAndFormatter`, `noDisabledRecommendedRulesInBiomeHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `biomeJsonConfigReady`, `targetFilesFound`, `schemaAndVcsUseIgnoreFile`, `strictCorrectnessSecurityAndA11yRules`, `scopedTestOverridesAndFormatter`, or `noDisabledRecommendedRulesInBiomeHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Biome manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect pinned `@biomejs/biome` versions, `biome.json` rule severities, VCS ignore alignment, and CI invocation flags before modifying lint settings. Run `node .agents/skills/biome/scripts/check-biome.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/biome/scripts/check-biome.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect pinned `@biomejs/biome` versions, `biome.json` rule severities, VCS ignore alignment, and CI invocation flags before modifying lint settings.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/biome/scripts/check-biome.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/biome/scripts/check-biome.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -119,27 +119,27 @@ export default {
 
 ## Webpack Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Webpack modules, use the bundled read-only workspace inspector to inspect `build/webpack.prod.mjs`, `webpack.config.mjs`, `package.json`, target `*.mjs, *.js, *.ts` files, and Webpack architectural gates (`contenthashAndDeterministicIds`, `persistentFilesystemCacheWithBuildDeps`, `strictPerformanceBudgetsAndAssetModules`, `noEvalDevtoolInProductionWebpackHygiene`) before modifying files:
+When implementing, refactoring, or auditing Webpack modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `build/webpack.prod.mjs`, `webpack.config.mjs`, `package.json`, target `*.mjs, *.js, *.ts` files, and Webpack architectural gates (`contenthashAndDeterministicIds`, `persistentFilesystemCacheWithBuildDeps`, `strictPerformanceBudgetsAndAssetModules`, `noEvalDevtoolInProductionWebpackHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/webpack/scripts/check-webpack.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/webpack` or `.claude/skills/webpack`, run the corresponding `scripts/check-webpack.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/webpack`, `.claude/skills/webpack`, `.windsurf/skills/webpack`, or `skills/webpack`, replace `.agents/skills/webpack` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`webpack5PackageReady`, `targetFilesFound`, `contenthashAndDeterministicIds`, `persistentFilesystemCacheWithBuildDeps`, `strictPerformanceBudgetsAndAssetModules`, `noEvalDevtoolInProductionWebpackHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`webpack5PackageReady`, `targetFilesFound`, `contenthashAndDeterministicIds`, `persistentFilesystemCacheWithBuildDeps`, `strictPerformanceBudgetsAndAssetModules`, `noEvalDevtoolInProductionWebpackHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `webpack5PackageReady`, `targetFilesFound`, `contenthashAndDeterministicIds`, `persistentFilesystemCacheWithBuildDeps`, `strictPerformanceBudgetsAndAssetModules`, or `noEvalDevtoolInProductionWebpackHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Webpack manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Webpack entry points, `output` content hashing, filesystem cache invalidation keys, loader `include` scopes, and bundle budgets before editing config. Run `node .agents/skills/webpack/scripts/check-webpack.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/webpack/scripts/check-webpack.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Webpack entry points, `output` content hashing, filesystem cache invalidation keys, loader `include` scopes, and bundle budgets before editing config.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/webpack/scripts/check-webpack.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/webpack/scripts/check-webpack.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

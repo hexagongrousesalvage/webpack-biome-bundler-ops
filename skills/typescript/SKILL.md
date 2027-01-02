@@ -116,27 +116,27 @@ export function describeOrderStatus(status: OrderStatus): string {
 
 ## TypeScript Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing TypeScript modules, use the bundled read-only workspace inspector to inspect `tsconfig.json`, `package.json`, target `*.ts, *.tsx` files, and TypeScript architectural gates (`uniqueSymbolBrandedPrimitives`, `constSatisfiesTransitionMap`, `exhaustiveAssertNeverGuard`, `noExplicitAnyOrTsIgnoreHygiene`) before modifying files:
+When implementing, refactoring, or auditing TypeScript modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `tsconfig.json`, `package.json`, target `*.ts, *.tsx` files, and TypeScript architectural gates (`uniqueSymbolBrandedPrimitives`, `constSatisfiesTransitionMap`, `exhaustiveAssertNeverGuard`, `noExplicitAnyOrTsIgnoreHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/typescript/scripts/check-typescript.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/typescript` or `.claude/skills/typescript`, run the corresponding `scripts/check-typescript.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/typescript`, `.claude/skills/typescript`, `.windsurf/skills/typescript`, or `skills/typescript`, replace `.agents/skills/typescript` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`strictTsCompilerConfigReady`, `targetFilesFound`, `uniqueSymbolBrandedPrimitives`, `constSatisfiesTransitionMap`, `exhaustiveAssertNeverGuard`, `noExplicitAnyOrTsIgnoreHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`strictTsCompilerConfigReady`, `targetFilesFound`, `uniqueSymbolBrandedPrimitives`, `constSatisfiesTransitionMap`, `exhaustiveAssertNeverGuard`, `noExplicitAnyOrTsIgnoreHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `strictTsCompilerConfigReady`, `targetFilesFound`, `uniqueSymbolBrandedPrimitives`, `constSatisfiesTransitionMap`, `exhaustiveAssertNeverGuard`, or `noExplicitAnyOrTsIgnoreHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved TypeScript manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `tsconfig.json` strictness flags, boundary `unknown` narrowing, and union exhaustiveness checks before modifying TypeScript modules. Run `node .agents/skills/typescript/scripts/check-typescript.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/typescript/scripts/check-typescript.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `tsconfig.json` strictness flags, boundary `unknown` narrowing, and union exhaustiveness checks before modifying TypeScript modules.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/typescript/scripts/check-typescript.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/typescript/scripts/check-typescript.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
