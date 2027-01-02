@@ -1,6 +1,6 @@
 ---
 name: biome
-description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates."
+description: "Production Biome configuration unifying ultra-fast Rust linting, deterministic formatting, import sorting, accessibility checks, and fail-closed `biome ci` repository quality gates (run `node .agents/skills/biome/scripts/check-biome.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"

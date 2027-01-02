@@ -1,6 +1,6 @@
 ---
 name: webpack
-description: "Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules."
+description: "Production Webpack 5 bundling architecture featuring deterministic module IDs, single runtime chunks, persistent filesystem caching, strict asset size budgets, and native Asset Modules (run `node .agents/skills/webpack/scripts/check-webpack.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"

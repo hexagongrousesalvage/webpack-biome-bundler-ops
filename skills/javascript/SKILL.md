@@ -1,6 +1,6 @@
 ---
 name: javascript
-description: "Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeouts, immutable `structuredClone` boundaries, and causal error chaining."
+description: "Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeouts, immutable `structuredClone` boundaries, and causal error chaining (run `node .agents/skills/javascript/scripts/check-javascript.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Core Web Languages"

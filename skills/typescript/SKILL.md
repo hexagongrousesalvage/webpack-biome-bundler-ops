@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: "Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), branded domain IDs, discriminated `Result` types, and exhaustive switches."
+description: "Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), branded domain IDs, discriminated `Result` types, and exhaustive switches (run `node .agents/skills/typescript/scripts/check-typescript.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Core Web Languages"
