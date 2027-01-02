@@ -4,7 +4,7 @@ description: "Production Webpack 5 bundling architecture featuring deterministic
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Webpack

@@ -4,7 +4,7 @@ description: "Production Biome configuration unifying ultra-fast Rust linting, d
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Biome

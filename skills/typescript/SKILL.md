@@ -4,7 +4,7 @@ description: "Production TypeScript architecture enforcing strict compiler safet
 license: MIT
 metadata:
   category: "Core Web Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # TypeScript

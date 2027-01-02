@@ -1,13 +1,13 @@
 {
   "name": "@hexagongrousesalvage/webpack-biome-bundler-ops",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (webpack, biome, javascript, typescript).",
   "scripts": {
-    "postinstall": "node skills/webpack/scripts/check-webpack.mjs --json",
-    "prepare": "node skills/webpack/scripts/check-webpack.mjs --json",
     "check": "node skills/webpack/scripts/check-webpack.mjs --json",
+    "check:strict": "node skills/webpack/scripts/check-webpack.mjs --strict",
     "test": "node skills/webpack/scripts/check-webpack.mjs --json"
   }
 }
